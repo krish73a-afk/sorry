@@ -273,3 +273,25 @@ body{background:#fff0f8;color:#633b62}
   .voxel-hotbar{scrollbar-width:none}
   .voxel-hotbar::-webkit-scrollbar{display:none}
 }
+
+
+/* Lucky Block arcade refresh — vivid gold block, Minecraft-style pixel cracks and loot reveal */
+.gift-screen{z-index:80!important}
+.mining-stage{background:radial-gradient(circle at 50% 22%,#fff8c8 0,#fff0d9 34%,#f5dcff 100%);border:3px solid #fff7d5;box-shadow:0 14px 34px #b77a3c35,inset 0 0 28px #fff8d866}
+.mining-block-wrap{height:250px;position:relative;overflow:visible;isolation:isolate}
+.mining-block{width:190px;height:190px;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;overflow:visible;display:grid;place-items:center;touch-action:manipulation;filter:drop-shadow(0 13px 8px #70401b55);transition:filter .2s}
+.mining-block:before,.mining-block:after{display:none}
+.lucky-block-art{width:100%;height:100%;object-fit:contain;image-rendering:pixelated;user-select:none;-webkit-user-drag:none;transition:filter .15s}
+.destroy-overlay{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;image-rendering:pixelated;pointer-events:none;opacity:0;transition:opacity .12s}
+.mining-block.hit{animation:blockHit .16s ease}.mining-block[data-damage="3"],.mining-block[data-damage="4"]{filter:drop-shadow(0 13px 8px #70401b55) brightness(1.08)}
+.mining-block[data-damage="6"],.mining-block[data-damage="7"]{filter:drop-shadow(0 13px 8px #70401b55) brightness(1.15) saturate(1.2)}
+.mining-block.shattered{animation:luckyBurst .62s cubic-bezier(.2,.8,.3,1) forwards;pointer-events:none}
+@keyframes luckyBurst{0%{transform:scale(1) rotate(0);opacity:1}28%{transform:scale(1.16) rotate(-7deg);filter:brightness(1.8) drop-shadow(0 0 24px #ffdc58)}65%{transform:scale(.9) rotate(8deg);opacity:.8}100%{transform:scale(.12) rotate(24deg);opacity:0;filter:blur(7px)}}
+.mine-progress{height:17px;background:#e5c9a0;border:2px solid #fff8d9}.mine-progress div{background:linear-gradient(90deg,#ffbd38,#ffe66b,#f59c32);box-shadow:0 0 12px #ffcf54}
+.mine-count{color:#a66a20}.mine-combo{font-size:13px;font-weight:1000;color:#b87826;margin:4px 0 0;min-height:20px}
+.mine-particle{position:absolute;color:#ffc83d;font-size:19px;text-shadow:0 0 8px #fff2a6;pointer-events:none;animation:minePop .85s cubic-bezier(.15,.8,.25,1) forwards}
+@keyframes minePop{0%{opacity:0;transform:translate(-50%,-50%) scale(.2)}15%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(160deg) scale(1.3)}}
+.gift-screen{background:radial-gradient(circle at 50% 30%,#fff4bfaa,#75436daF);backdrop-filter:blur(10px)}
+.gift-screen .gift-card{border:5px solid #fff5ce;box-shadow:0 22px 70px #3b244b66,0 0 0 8px #ffd96a55}
+.gift-screen .gift-reveal{background:linear-gradient(135deg,#fff8d7,#ffe5f0);border-color:#f2c65a;color:#a96a25;letter-spacing:5px}
+@media(max-width:600px){.mining-block-wrap{height:220px}.mining-block{width:165px;height:165px}.mining-stage{padding:16px 12px}}

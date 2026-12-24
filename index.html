@@ -33,8 +33,8 @@
         <div class="sparkle s1">✧</div><div class="sparkle s2">✦</div>
       </div>
       <p class="eyebrow">A LITTLE SURPRISE FOR YOU</p>
-      <h1>Hey Tania,<br><span>come here a sec? 🌷</span></h1>
-      <p class="hero-copy">I made you a tiny Minecraft world. It's pink, full of cherry blossoms, and has a few little things waiting for you. Take your time and have a look. 💗</p>
+      <h1>Hey Tania, <span>❤️</span></h1>
+      <p class="hero-copy">I was just joking, but I’m sorry I upset you. I made this little world for you. 🌸</p>
 
       <div class="portal-buttons">
         <button class="button primary" data-open="letterScreen">💌 Open my letter</button>
@@ -134,12 +134,12 @@
         <div class="section-heading">
           <span class="mini-label">QUEST 03 · MINING TIME</span>
           <h2>Lucky Blocks ⛏️</h2>
-          <p>Tap each block to reveal what's hiding inside. Every block has a surprise!</p>
+          <p>Mine the golden Lucky Block! Every hit adds cracks. Break it open for one surprise from a shuffled treasure pool. ✨</p>
         </div>
         <div class="mining-stage">
-          <div class="mining-block-wrap"><button class="mining-block" id="miningBlock" aria-label="Tap to mine lucky block"><span id="miningBlockFace">🎁</span><i class="crack crack-one"></i><i class="crack crack-two"></i><i class="crack crack-three"></i></button></div>
+          <div class="mining-block-wrap"><div class="mine-spark-layer" id="mineSparkLayer" aria-hidden="true"></div><button class="mining-block" id="miningBlock" aria-label="Tap to mine lucky block"><img class="lucky-block-art" id="miningBlockFace" src="assets/games/lucky-block.png" alt="Golden pixel-art lucky block"><img class="destroy-overlay" id="destroyOverlay" src="assets/games/destroy-stage-1.png" alt="" aria-hidden="true"></button></div>
           <div class="mine-progress"><div id="mineProgressFill"></div></div>
-          <p class="mine-count" id="mineCount">0 / 8 taps</p>
+          <p class="mine-count" id="mineCount">0 / 8 hits</p><p class="mine-combo" id="mineCombo">⛏️ Ready, lucky miner?</p>
         </div>
         <p class="game-feedback big-feedback" id="digMessage" aria-live="polite">Choose a block to begin. ✨</p>
         <button class="button game-button secondary" id="resetDig">🔄 Reset blocks</button>

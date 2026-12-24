@@ -122,6 +122,9 @@ function sfx(kind='tap'){
 }
 function showGift(title,text,reveal){
   $('giftTitle').textContent=title;$('giftText').textContent=text;$('giftReveal').textContent=reveal;
+  const giftTag=$('giftScreen').querySelector('.mini-label');if(giftTag)giftTag.textContent='A LITTLE GIFT FOR YOU';
+  const giftBurst=$('giftScreen').querySelector('.gift-burst');if(giftBurst)giftBurst.textContent='✨🌸✨';
+  const giftArt=$('giftScreen').querySelector('.gift-box-art');if(giftArt)giftArt.textContent='🎀🎁🎀';
   const screen=$('giftScreen');screen.classList.add('open');screen.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
   sfx('break');
 }
@@ -168,18 +171,68 @@ function flipTile(tile){
 }
 $('resetMemory').addEventListener('click',()=>{setupMemory(1);sfx('tap');});setupMemory(1);
 
-// QUEST 3 — repeatedly mine one lucky block; cracks deepen with every tap.
-let mineTaps=0;const mineGoal=8;const mineLoot=['💎','🌸','🍰','🎀'];
-function resetMining(){mineTaps=0;$('mineProgressFill').style.width='0%';$('mineCount').textContent=`0 / ${mineGoal} taps`;$('miningBlock').className='mining-block';$('miningBlockFace').textContent='🎁';$('digMessage').textContent='Keep tapping the block to crack it open! ⛏️';}
+// QUEST 3 — a proper lucky-block mining round with progressive pixel-crack overlays.
+// Original artwork is bundled locally, so the game does not depend on external image hosts.
+let mineTaps=0;
+const mineGoal=8;
+const luckyLoot=[
+  {title:'DIAMOND DROP! 💎',text:'A little stash of diamonds! The rarest kind of sparkle for a very lovely friend.',reveal:'💎  💎  💎',tag:'RARE TREASURE'},
+  {title:'CHERRY BLOSSOM KIT 🌸',text:'A tiny cherry-blossom garden kit. Your world just got a little prettier.',reveal:'🌸  🌷  🌸',tag:'BLOSSOM TREASURE'},
+  {title:'CAKE PARTY! 🍰',text:'A whole cake party appeared inside the block. Obviously, this is excellent loot.',reveal:'🍰  🧁  🍓',tag:'SWEET TREASURE'},
+  {title:'THE CUTE COLLECTION 🎀',text:'A collection of little pink keepsakes, just because you deserve nice things.',reveal:'🎀  💗  🦋',tag:'SPECIAL TREASURE'},
+  {title:'EMERALD POUCH! 💚',text:'A handful of emeralds! A lucky find for the best builder in this world.',reveal:'💚  💚  💚',tag:'RARE TREASURE'},
+  {title:'ENCHANTED GARDEN ✨',text:'A magical little garden bundle with flowers, stars and a bit of wonder.',reveal:'🪻  ✨  🌼',tag:'MAGIC TREASURE'},
+  {title:'GOLDEN APPLE! 🍎',text:'A golden apple and a reminder to take care of yourself, too. You matter.',reveal:'🍎  ⭐  🍯',tag:'GOLDEN TREASURE'},
+  {title:'FRIENDSHIP CHEST 💗',text:'The rarest drop: a chest full of good memories, silly moments and co-op adventures.',reveal:'💗  🧸  🌷',tag:'LEGENDARY TREASURE'}
+];
+let luckyLootBag=[],lastLootIndex=-1;
+function nextLuckyLoot(){
+  if(!luckyLootBag.length){luckyLootBag=luckyLoot.map((_,i)=>i);for(let i=luckyLootBag.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[luckyLootBag[i],luckyLootBag[j]]=[luckyLootBag[j],luckyLootBag[i]];}if(luckyLootBag.length>1&&luckyLootBag[luckyLootBag.length-1]===lastLootIndex)[luckyLootBag[0],luckyLootBag[luckyLootBag.length-1]]=[luckyLootBag[luckyLootBag.length-1],luckyLootBag[0]];}
+  const index=luckyLootBag.pop();lastLootIndex=index;return luckyLoot[index];
+}
+function mineParticles(){
+  const layer=$('mineSparkLayer');if(!layer)return;layer.innerHTML='';
+  const bits=['✦','✧','▪','◆','✿'];
+  for(let i=0;i<18;i++){const bit=document.createElement('span');bit.className='mine-particle';bit.textContent=bits[i%bits.length];bit.style.setProperty('--dx',(Math.random()*240-120)+'px');bit.style.setProperty('--dy',(Math.random()*190-95)+'px');bit.style.left='50%';bit.style.top='50%';bit.style.animationDelay=(Math.random()*.12)+'s';layer.appendChild(bit);}
+}
+function resetMining(){
+  mineTaps=0;
+  const block=$('miningBlock');
+  block.className='mining-block';block.disabled=false;block.style.removeProperty('--damage');block.dataset.damage='0';
+  $('miningBlockFace').style.opacity='1';$('destroyOverlay').style.opacity='0';$('destroyOverlay').src='assets/games/destroy-stage-1.png';
+  $('mineProgressFill').style.width='0%';$('mineCount').textContent=`0 / ${mineGoal} hits`;$('mineCombo').textContent='⛏️ Ready, lucky miner?';
+  $('digMessage').textContent='Tap the golden block again and again. Watch the cracks spread!';$('mineSparkLayer').innerHTML='';
+}
 $('miningBlock').addEventListener('click',()=>{
-  if(mineTaps>=mineGoal)return;mineTaps++;sfx('mine');
-  const block=$('miningBlock');block.classList.remove('hit');void block.offsetWidth;block.classList.add('hit');
+  if(mineTaps>=mineGoal)return;
+  mineTaps++;
+  sfx('mine');
+  const block=$('miningBlock');
+  block.classList.remove('hit');void block.offsetWidth;block.classList.add('hit');
   block.dataset.damage=String(mineTaps);block.style.setProperty('--damage',mineTaps);
-  $('mineProgressFill').style.width=(mineTaps/mineGoal*100)+'%';$('mineCount').textContent=`${mineTaps} / ${mineGoal} taps`;
-  $('digMessage').textContent=['A tiny crack! Keep going!','You found a weak spot!','The block is starting to crumble!','Almost there… ⛏️'][Math.min(3,Math.floor((mineTaps-1)/2))];
-  if(mineTaps===mineGoal){block.classList.add('shattered');$('miningBlockFace').textContent='✨';$('digMessage').textContent='CRACK! You found the hidden gift!';setTimeout(()=>showGift('Lucky miner! 💎','You kept going and uncovered a little treasure. This one is yours, Tania!','🎁💎🌸🍰'),650);}
+  $('destroyOverlay').src=`assets/games/destroy-stage-${mineTaps}.png`;
+  $('destroyOverlay').style.opacity='1';
+  $('mineProgressFill').style.width=(mineTaps/mineGoal*100)+'%';
+  $('mineCount').textContent=`${mineTaps} / ${mineGoal} hits`;
+  $('mineCombo').textContent=['Nice hit!','Keep that pickaxe going!','Cracks are spreading!','You are mining like a pro!','Almost through!','One more good run!','THE BLOCK IS ABOUT TO POP!'][Math.min(6,mineTaps-1)];
+  $('digMessage').textContent=['A little chip!','There is a crack!','The golden shell is splitting!','More cracks! Keep tapping!','The treasure is almost yours!','So close now!','One last push!'][Math.min(6,mineTaps-1)];
+  if(mineTaps===mineGoal){
+    block.disabled=true;block.classList.add('shattered');mineParticles();sfx('break');
+    $('mineCombo').textContent='BLOCK BROKEN! ✨';$('digMessage').textContent='KABOOM! Your lucky drop is here!';
+    const loot=nextLuckyLoot();
+    setTimeout(()=>{
+      $('giftTitle').textContent=loot.title;
+      $('giftText').textContent=loot.text;
+      $('giftReveal').textContent=loot.reveal;
+      const tag=$('giftScreen').querySelector('.mini-label');if(tag)tag.textContent=loot.tag+' · A LITTLE GIFT FOR TANIA';
+      const burst=$('giftScreen').querySelector('.gift-burst');if(burst)burst.textContent='✨💛✨';
+      const gift=$('giftScreen');gift.classList.add('open');gift.setAttribute('aria-hidden','false');gift.style.zIndex='80';document.body.style.overflow='hidden';
+      sfx('break');
+    },850);
+  }
 });
-$('resetDig').addEventListener('click',()=>{resetMining();sfx('tap');});resetMining();
+$('resetDig').addEventListener('click',()=>{resetMining();sfx('tap');toast('A fresh Lucky Block! Good luck! 🍀');});
+resetMining();
 
 // The 3D voxel builder is implemented in builder3d.js.
 
