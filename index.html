@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f6b6d0">
+  <title>A Little World for Tania ♡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="world-bg" aria-hidden="true">
+    <div class="sky-tint"></div>
+    <div class="moving-cloud cloud-a"></div>
+    <div class="moving-cloud cloud-b"></div>
+    <div class="moving-cloud cloud-c"></div>
+    <div class="petal-layer" id="petalLayer"></div>
+  </div>
+
+  <header class="topbar">
+    <div class="brand">🌸 TANIA'S LITTLE WORLD</div>
+    <div class="top-note">a tiny world made just for you ♡</div>
+  </header>
+
+  <main>
+    <section class="hero panel">
+      <div class="hero-art" aria-hidden="true">
+        <div class="floating-star">✦</div>
+        <div class="cherry-sprig">🌸</div>
+        <div class="hero-cube"><div class="cube-top"></div><div class="cube-front">♡</div><div class="cube-side"></div></div>
+        <div class="sparkle s1">✧</div><div class="sparkle s2">✦</div>
+      </div>
+      <p class="eyebrow">A LITTLE SURPRISE FOR YOU</p>
+      <h1>Hey Tania,<br><span>come here a sec? 🌷</span></h1>
+      <p class="hero-copy">I made you a tiny Minecraft world. It's pink, full of cherry blossoms, and has a few little things waiting for you. Take your time and have a look. 💗</p>
+
+      <div class="portal-buttons">
+        <button class="button primary" data-open="letterScreen">💌 Open my letter</button>
+        <button class="button secondary" data-open="gamesScreen">🎮 Play little games</button>
+        <button class="button blossom-button" data-open="buildScreen">🏡 Build our hideaway</button>
+      </div>
+      <div class="scroll-hint">pick a little adventure ♡</div>
+    </section>
+
+    <section class="modal-screen" id="letterScreen" aria-hidden="true">
+      <div class="modal-card letter-card">
+        <button class="close-screen" data-close aria-label="Close">×</button>
+        <div class="section-heading"><span class="mini-label">A MESSAGE JUST FOR YOU</span><h2>Something I wanted to say 💗</h2></div>
+        <article class="letter">
+          <div class="letter-stamp">🌸</div>
+          <p class="handwritten">Hey Tania,</p>
+          <p>I just wanted to say I'm genuinely sorry about what happened earlier. I was joking around, but I didn't realise you'd take it seriously and think I was actually mad at you.</p>
+          <p>I wasn't mad at you. Not at all. I should've made that clear instead of letting a stupid joke turn into a misunderstanding.</p>
+          <p>And honestly, knowing that you got upset and cried because of it makes me feel really bad. I never wanted to make you feel that way, especially not over something so silly.</p>
+          <p>I really enjoy playing Minecraft with you. Even the random little moments are fun, and I don't want you sitting there wondering if I've got a problem with you. If something is ever actually wrong, I'll just tell you properly instead of making you guess.</p>
+          <p>So yeah, I'm sorry, Tania. We're good, okay? ❤️ You don't have to reply or act like nothing happened. I just wanted you to know that I wasn't angry with you, and I really do value you as a friend.</p>
+          <p class="signoff">Now let's go build that cherry blossom house. 🌸<br><strong>— Krish ♡</strong></p>
+        </article>
+      </div>
+    </section>
+
+    <section class="modal-screen" id="gamesScreen" aria-hidden="true">
+      <div class="modal-card games-card">
+        <button class="close-screen" data-close aria-label="Close">×</button>
+        <div class="section-heading">
+          <span class="mini-label">THE LITTLE ARCADE</span>
+          <h2>Choose your mini adventure! 🎀</h2>
+          <p>Tap a game to open it on its own screen. Have fun, Tania! 🌸</p>
+        </div>
+        <div class="game-launch-grid">
+          <button class="game-launch" data-open="heartGameScreen">
+            <span class="launch-art heart-art">💔</span><span class="launch-tag">QUEST 01</span>
+            <strong>Heal the Heart</strong><small>Catch the red hearts and slowly mend the broken one.</small><span class="launch-cta">Play game →</span>
+          </button>
+          <button class="game-launch" data-open="memoryGameScreen">
+            <span class="launch-art memory-art">🌷</span><span class="launch-tag">QUEST 02</span>
+            <strong>Garden Memory</strong><small>Three levels of flower-matching fun, with a surprise at the end.</small><span class="launch-cta">Play game →</span>
+          </button>
+          <button class="game-launch" data-open="blockGameScreen">
+            <span class="launch-art block-art">⛏️</span><span class="launch-tag">QUEST 03</span>
+            <strong>Lucky Blocks</strong><small>Keep tapping to crack the lucky block open and claim its gift.</small><span class="launch-cta">Play game →</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="modal-screen game-play-screen" id="heartGameScreen" aria-hidden="true">
+      <div class="modal-card game-play-card heart-game-card">
+        <button class="close-screen" data-close aria-label="Close">×</button>
+        <button class="back-to-games" data-back-games>← All games</button>
+        <div class="section-heading">
+          <span class="mini-label">QUEST 01 · A LITTLE HEALING</span>
+          <h2>Heal the Heart ❤️</h2>
+          <p>Catch the red hearts as they float by. Each one helps the broken heart heal a little more.</p>
+        </div>
+        <div class="heart-healing-display">
+          <div class="broken-heart" id="healingHeart" aria-label="Broken heart">💔</div>
+          <div class="healing-track"><div class="healing-fill" id="healingFill"></div></div>
+          <div class="healing-caption"><span id="healingPercent">0%</span> healed</div>
+        </div>
+        <div class="scoreline large-score">Hearts collected: <strong id="heartScore">0</strong> / 10</div>
+        <div class="heart-field big-heart-field" id="heartField">
+          <span class="field-hint">Press start and catch the ❤️ hearts!</span>
+        </div>
+        <div class="game-controls">
+          <button class="button game-button" id="startHearts">🌸 Start collecting</button>
+          <p class="game-feedback" id="heartMessage" aria-live="polite">Every heart makes it a little brighter. 💗</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="modal-screen game-play-screen" id="memoryGameScreen" aria-hidden="true">
+      <div class="modal-card game-play-card">
+        <button class="close-screen" data-close aria-label="Close">×</button>
+        <button class="back-to-games" data-back-games>← All games</button>
+        <div class="section-heading">
+          <span class="mini-label">QUEST 02 · FLOWER PATCH</span>
+          <h2>Garden Memory 🌷</h2>
+          <p id="memoryLevelLabel">Level 1 · Find 3 pairs</p>
+          <div class="level-progress" id="memoryProgress">Level 1 of 3</div>
+        </div>
+        <div class="memory-grid big-memory-grid" id="memoryGrid"></div>
+        <p class="game-feedback big-feedback" id="memoryMessage" aria-live="polite">Find the matching pairs ♡</p>
+        <button class="button game-button secondary" id="resetMemory">🔀 Shuffle garden</button>
+      </div>
+    </section>
+
+    <section class="modal-screen game-play-screen" id="blockGameScreen" aria-hidden="true">
+      <div class="modal-card game-play-card">
+        <button class="close-screen" data-close aria-label="Close">×</button>
+        <button class="back-to-games" data-back-games>← All games</button>
+        <div class="section-heading">
+          <span class="mini-label">QUEST 03 · MINING TIME</span>
+          <h2>Lucky Blocks ⛏️</h2>
+          <p>Tap each block to reveal what's hiding inside. Every block has a surprise!</p>
+        </div>
+        <div class="mining-stage">
+          <div class="mining-block-wrap"><button class="mining-block" id="miningBlock" aria-label="Tap to mine lucky block"><span id="miningBlockFace">🎁</span><i class="crack crack-one"></i><i class="crack crack-two"></i><i class="crack crack-three"></i></button></div>
+          <div class="mine-progress"><div id="mineProgressFill"></div></div>
+          <p class="mine-count" id="mineCount">0 / 8 taps</p>
+        </div>
+        <p class="game-feedback big-feedback" id="digMessage" aria-live="polite">Choose a block to begin. ✨</p>
+        <button class="button game-button secondary" id="resetDig">🔄 Reset blocks</button>
+      </div>
+    </section>
+
+    <section class="modal-screen" id="buildScreen" aria-hidden="true">
+      <div class="modal-card builder-card voxel-builder-card">
+        <button class="close-screen" data-close aria-label="Close">×</button>
+        <div class="section-heading builder-heading">
+          <span class="mini-label">TANIA'S CREATIVE WORLD</span>
+          <h2>Build your cherry-blossom hideaway 🌸</h2>
+          <p>Choose from 20 blocks and building pieces. On a phone: drag with one finger to look around, pinch to zoom, choose a block, then tap Place or Remove and tap the world. On a computer: left-click to place and right-click to remove.</p>
+        </div>
+        <div class="voxel-toolbar">
+          <div class="voxel-world-status"><span class="live-dot"></span> WORLD: TANIA'S GROVE <span id="voxelPlacedCount">0 blocks placed</span></div>
+          <div class="voxel-actions">
+            <button class="voxel-action" id="voxelUndo" type="button">↶ Undo</button>
+            <button class="voxel-action" id="voxelClear" type="button">Clear build</button>
+            <button class="voxel-action finish" id="voxelFinish" type="button">Finish world ✨</button>
+          </div>
+        </div>
+        <div class="voxel-stage-wrap">
+          <div id="voxelStage" class="voxel-stage">
+            <canvas id="voxelCanvas" aria-label="Interactive 3D block building world"></canvas>
+            <div class="voxel-crosshair" aria-hidden="true">＋</div>
+            <div class="voxel-hud desktop-builder-hud"><span>LEFT CLICK · PLACE</span><span>RIGHT CLICK · REMOVE</span><span>DRAG · LOOK AROUND</span></div>
+            <div class="voxel-hud mobile-builder-hud"><span>ONE FINGER · LOOK AROUND</span><span>TWO FINGERS · ZOOM</span><span>USE PLACE / REMOVE BELOW</span></div>
+            <div class="voxel-loading" id="voxelLoading">Loading your little world…</div>
+          </div>
+        </div>
+        <div class="voxel-mobile-tools" id="voxelMobileTools" aria-label="Touch building tools"><button class="voxel-action touch-mode active" id="voxelPlaceMode" type="button" aria-pressed="true">▣ Place blocks</button><button class="voxel-action touch-mode" id="voxelRemoveMode" type="button" aria-pressed="false">⌫ Remove blocks</button></div>
+        <div class="hotbar-label"><span>HOTBAR</span><span id="selectedBlockName">Grass Block selected</span><span>Scroll for more blocks · 1–9 select</span></div>
+        <div class="voxel-hotbar" id="voxelHotbar">
+          <button class="hotbar-slot selected" data-index="1" data-block="grass" title="Grass Block (1)"><img src="assets/blocks/grass-top.png" alt=""><span>1</span><small>Grass</small></button>
+          <button class="hotbar-slot" data-index="2" data-block="dirt" title="Dirt (2)"><img src="assets/blocks/dirt.png" alt=""><span>2</span><small>Dirt</small></button>
+          <button class="hotbar-slot" data-index="3" data-block="stone" title="Stone (3)"><img src="assets/blocks/stone.png" alt=""><span>3</span><small>Stone</small></button>
+          <button class="hotbar-slot" data-index="4" data-block="oak" title="Oak Planks (4)"><img src="assets/blocks/oak-planks.png" alt=""><span>4</span><small>Oak</small></button>
+          <button class="hotbar-slot" data-index="5" data-block="cherry" title="Cherry Planks (5)"><img src="assets/blocks/cherry-planks.png" alt=""><span>5</span><small>Cherry</small></button>
+          <button class="hotbar-slot" data-index="6" data-block="leaves" title="Cherry Leaves (6)"><img src="assets/blocks/cherry-leaves.png" alt=""><span>6</span><small>Leaves</small></button>
+          <button class="hotbar-slot" data-index="7" data-block="glass" title="Glass (7)"><img src="assets/blocks/glass.png" alt=""><span>7</span><small>Glass</small></button>
+          <button class="hotbar-slot" data-index="8" data-block="brick" title="Dark Bricks (8)"><img src="assets/blocks/dark-bricks.png" alt=""><span>8</span><small>Bricks</small></button>
+          <button class="hotbar-slot" data-index="9" data-block="lantern" title="Lantern (9)"><img src="assets/blocks/lantern.png" alt=""><span>9</span><small>Lantern</small></button>
+          <button class="hotbar-slot" data-block="sand" title="Sand"><img src="assets/blocks/sand.png" alt=""><small>Sand</small></button>
+          <button class="hotbar-slot" data-block="cobble" title="Cobblestone"><img src="assets/blocks/cobblestone.png" alt=""><small>Cobble</small></button>
+          <button class="hotbar-slot" data-block="quartz" title="Quartz"><img src="assets/blocks/quartz.png" alt=""><small>Quartz</small></button>
+          <button class="hotbar-slot" data-block="moss" title="Mossy Stone"><img src="assets/blocks/mossy-stone.png" alt=""><small>Moss</small></button>
+          <button class="hotbar-slot" data-block="log" title="Oak Log"><img src="assets/blocks/oak-log.png" alt=""><small>Log</small></button>
+          <button class="hotbar-slot" data-block="door" title="Cherry Door"><img src="assets/blocks/cherry-planks.png" alt=""><small>Door</small></button>
+          <button class="hotbar-slot" data-block="fence" title="Cherry Fence"><img src="assets/blocks/cherry-planks.png" alt=""><small>Fence</small></button>
+          <button class="hotbar-slot" data-block="stairs" title="Cherry Stairs"><img src="assets/blocks/cherry-planks.png" alt=""><small>Stairs</small></button>
+          <button class="hotbar-slot" data-block="slab" title="Oak Slab"><img src="assets/blocks/oak-planks.png" alt=""><small>Slab</small></button>
+          <button class="hotbar-slot" data-block="trapdoor" title="Cherry Trapdoor"><img src="assets/blocks/cherry-planks.png" alt=""><small>Trapdoor</small></button>
+          <button class="hotbar-slot" data-block="glow" title="Glowstone"><img src="assets/blocks/lantern.png" alt=""><small>Glow</small></button>
+        </div>
+        <p class="voxel-tip" id="voxelTip">Tip: stack blocks to make walls, build a cherry-blossom house, or make a little bridge over the stream. Your world, your rules. 💗</p>
+        <p class="voxel-disclaimer">A fan-made voxel building toy, not an official Minecraft product.</p>
+      </div>
+    </section>
+
+    <section class="modal-screen gift-screen" id="giftScreen" aria-hidden="true">
+      <div class="modal-card gift-card">
+        <button class="close-screen" data-close aria-label="Close">×</button>
+        <div class="gift-burst">✨🌸✨</div><div class="gift-box-art">🎀🎁🎀</div>
+        <span class="mini-label">A LITTLE GIFT FOR YOU</span><h2 id="giftTitle">You did it, Tania! 💗</h2>
+        <p id="giftText">You finished every little quest. Here's a tiny reminder that you deserve happy moments.</p>
+        <div class="gift-reveal" id="giftReveal">💎🌷🍰</div>
+        <button class="button primary" data-close>Keep this little gift ♡</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>🌸 ♡ 🌸</footer>
+  <div class="toast" id="toast" aria-live="polite"></div>
+  <script src="script.js"></script>
+  <script>
+    // Keep the loading overlay informative if a browser blocks the external 3D module.
+    window.__builderFailed = function (message) {
+      const panel = document.getElementById('voxelLoading');
+      if (!panel) return;
+      panel.classList.remove('hidden');
+      panel.innerHTML = '<div class="builder-load-error"><strong>Could not load the 3D world</strong><span>' +
+        String(message || 'The 3D engine could not be reached.').replace(/[<>]/g, '') +
+        '</span><small>Check your connection, then refresh this page. The rest of the website still works.</small></div>';
+    };
+    window.addEventListener('error', function (event) {
+      if (event.target && event.target.tagName === 'SCRIPT') window.__builderFailed('The 3D engine file did not load.');
+      else if (event.message && /builder3d|three|WebGL/i.test(event.message)) window.__builderFailed(event.message);
+    }, true);
+    window.addEventListener('unhandledrejection', function (event) {
+      window.__builderFailed(event.reason && event.reason.message || 'The 3D engine could not start.');
+    });
+  </script>
+  <script type="importmap">
+    {"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}
+  </script>
+  <script type="module" src="builder3d.js"></script>
+</body>
+</html>
